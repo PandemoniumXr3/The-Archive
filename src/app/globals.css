@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/* ============================================================
+   MIKE WORLD — Design System
+   ============================================================ */
+
+:root {
+  /* Core palette */
+  --void:        #020206;
+  --deep:        #07070f;
+  --surface:     #0d0d1a;
+  --bone:        #f2efe8;
+  --bone-dim:    rgba(242, 239, 232, 0.48);
+  --bone-faint:  rgba(242, 239, 232, 0.12);
+
+  /* Accents */
+  --electric:    #4080ff;
+  --electric-dim: rgba(64, 128, 255, 0.18);
+  --signal:      #ff3040;
+  --violet:      #7c4dff;
+  --gold:        #c8a96e;
+
+  /* Typography */
+  --font-display: "Arial Black", "Helvetica Neue", system-ui, sans-serif;
+  --font-body:    -apple-system, "Segoe UI", system-ui, sans-serif;
+  --font-mono:    "SF Mono", "Cascadia Code", "Courier New", monospace;
+
+  /* Easing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-expo:  cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-cinema:   cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@theme inline {
+  --color-void:         var(--void);
+  --color-deep:         var(--deep);
+  --color-surface:      var(--surface);
+  --color-bone:         var(--bone);
+  --color-bone-dim:     var(--bone-dim);
+  --color-bone-faint:   var(--bone-faint);
+  --color-electric:     var(--electric);
+  --color-electric-dim: var(--electric-dim);
+  --color-signal:       var(--signal);
+  --color-violet:       var(--violet);
+  --color-gold:         var(--gold);
+  --font-display:       var(--font-display);
+  --font-body:          var(--font-body);
+  --font-mono:          var(--font-mono);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+* { scrollbar-width: none; -ms-overflow-style: none; }
+*::-webkit-scrollbar { display: none; }
+
+html { background: var(--void); color: var(--bone); overflow: hidden; height: 100%; }
+body { height: 100%; overflow: hidden; font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+
+/* ── Lenis ── */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ── Noise grain ── */
+.noise::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Vignette ── */
+.vignette::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse 85% 85% at 50% 50%, transparent 35%, rgba(2,2,6,0.95) 100%);
+}
+
+/* ── Custom cursor ── */
+.cursor-none, .cursor-none * { cursor: none !important; }
+
+/* ── Type utilities ── */
+.font-display { font-family: var(--font-display) !important; }
+.font-mono    { font-family: var(--font-mono) !important; }
+
+/* Massive cinematic headline */
+.headline-xl {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 12vw, 11rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+}
+.headline-lg {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+}
+.headline-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* ── Glow effects ── */
+.glow-electric { text-shadow: 0 0 80px rgba(64,128,255,0.7), 0 0 160px rgba(64,128,255,0.3); }
+.glow-bone     { text-shadow: 0 0 60px rgba(242,239,232,0.35); }
+.glow-signal   { text-shadow: 0 0 60px rgba(255,48,64,0.6); }
+
+/* ── Glass surface ── */
+.glass {
+  background: rgba(242,239,232,0.04);
+  border: 1px solid rgba(242,239,232,0.08);
+  backdrop-filter: blur(20px) saturate(1.2);
+}
+.glass-electric {
+  background: rgba(64,128,255,0.06);
+  border: 1px solid rgba(64,128,255,0.15);
+  backdrop-filter: blur(20px);
+}
+
+/* ── Corner label (Cybertruck-style) ── */
+.corner-label {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--bone-dim);
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* ── Scanline ── */
+@keyframes scan {
+  from { transform: translateY(-100vh); }
+  to   { transform: translateY(100vh); }
+}
+.scanline {
+  position: fixed;
+  inset-x: 0;
+  height: 120px;
+  pointer-events: none;
+  z-index: 998;
+  background: linear-gradient(to bottom, transparent, rgba(64,128,255,0.04), transparent);
+  animation: scan 12s linear infinite;
+}
+
+/* ── Page transition overlay ── */
+.transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--void);
+  pointer-events: none;
+}
+
+/* ── Magnetic button ── */
+.magnetic { display: inline-block; }
+
+/* ── Grid blueprint lines ── */
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgba(64,128,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(64,128,255,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* ── Scroll snap for door experience ── */
+.world-scroll {
+  height: 100svh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
